@@ -1,0 +1,158 @@
+/* Відносні одиниці вимірювання та базові налаштування */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Використання vh для висоти екрану */
+}
+
+/* --- ШАПКА --- */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem; /* Відносні одиниці rem */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease; /* Плавна анімація наведення */
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+.burger-menu {
+    display: none; /* Приховано на десктопі */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* --- ОСНОВНИЙ КОНТЕНТ --- */
+main {
+    flex: 1;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CSS Grid для адаптивної сітки */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 колонки за замовчуванням */
+    gap: 1.5rem;
+}
+
+/* Візуальні ефекти карток */
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Анімація підняття */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* --- ФУТЕР --- */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+footer a {
+    color: var(--accent-color);
+}
+
+/* --- МЕДІА-ЗАПИТИ (АДАПТИВНІСТЬ) --- */
+
+/* Для планшетів (ширина до 768px) */
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr); /* Перебудова у 2 колонки */
+    }
+
+    /* Ховаємо звичайне меню і стилізуємо випадаюче */
+    nav {
+        display: none; 
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-color);
+        text-align: center;
+        padding: 1rem 0;
+        z-index: 10;
+    }
+
+    nav.active {
+        display: flex; /* Клас, що додається через JS */
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .burger-menu {
+        display: block; /* Показуємо кнопку бургера */
+    }
+}
+
+/* Для смартфонів (ширина до 480px) */
+@media (max-width: 480px) {
+    .cards-container {
+        grid-template-columns: 1fr; /* Перебудова в 1 колонку */
+    }
+}
